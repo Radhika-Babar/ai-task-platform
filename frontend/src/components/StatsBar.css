@@ -1,0 +1,48 @@
+.stats-bar {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 1.8rem;
+}
+
+@media (max-width: 600px) {
+  .stats-bar { grid-template-columns: repeat(3, 1fr); }
+}
+
+.stat-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.9rem 1rem;
+  text-align: center;
+  transition: border-color 0.15s;
+}
+
+.stat-value {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1;
+  margin-bottom: 0.25rem;
+}
+
+.stat-label {
+  display: block;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text2);
+}
+
+.stat-item.pending { border-color: rgba(255,170,0,0.2); }
+.stat-item.pending .stat-value { color: var(--pending); }
+
+.stat-item.running { border-color: rgba(68,136,255,0.2); }
+.stat-item.running .stat-value { color: var(--info); }
+
+.stat-item.success { border-color: rgba(0,255,136,0.2); }
+.stat-item.success .stat-value { color: var(--success); }
+
+.stat-item.failed  { border-color: rgba(255,68,68,0.2); }
+.stat-item.failed  .stat-value { color: var(--danger); }
